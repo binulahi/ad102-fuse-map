@@ -1,0 +1,27 @@
+# NOTICE
+
+This repository is an independent, clean-room hardware research project. It is not affiliated
+with, endorsed by, or sponsored by NVIDIA Corporation.
+
+## Clean-room statement
+
+Field names and register/bit coordinates are derived reference coordinates. They are
+cross-validated against independent hardware reads (raw fuse rows, BAR0 shadows, redundancy
+copies, multi-die differentials). No proprietary vendor source text, firmware signing material,
+or key material is included. No NVIDIA headers or leaked source files are redistributed.
+
+## Data attribution
+
+- `37c373b35d36e62e` — contributed by the repository owner (binulahi), ASUS PRIME-RTX4070TIS.
+- `df9c093c4205bdb5`, `1f7486178ce1cfbd` — contributed by **Jack** (Discord), published with
+  permission; masked KFUSE rows only.
+
+## Trademarks
+
+NVIDIA, GeForce, RTX, Ada Lovelace and related marks are trademarks of NVIDIA Corporation.
+Product names are used only to identify hardware.
+
+## License
+
+MIT — see [LICENSE](LICENSE). If you reuse the data or generated map, attribution is
+appreciated (link back to this repository).

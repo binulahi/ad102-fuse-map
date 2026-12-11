@@ -1,0 +1,28 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify every card dataset
+        run: python3 tools/verify_card.py
+      - name: Rebuild map/status/site
+        run: python3 tools/analyze_cards.py
+      - name: Generated files must be up to date
+        run: |
+          if ! git diff --exit-code; then
+            echo "::error::generated files are stale - run tools/analyze_cards.py and commit"
+            exit 1
+          fi

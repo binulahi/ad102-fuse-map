@@ -1,0 +1,31 @@
+name: rebuild
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"   # weekly
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/verify_card.py
+      - run: python3 tools/analyze_cards.py
+      - name: Commit generated updates if any
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet; then
+            echo "no changes"
+          else
+            git add STATUS.md map site
+            git commit -m "chore: regenerate map/status/site"
+            git push
+          fi

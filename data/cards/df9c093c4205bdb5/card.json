@@ -1,0 +1,14 @@
+{
+  "pdi": "df9c093c4205bdb5",
+  "card_model": "AD102 RTX 4070 Ti SUPER (board partner unconfirmed)",
+  "vendor": "unknown",
+  "device_id": "0x2689",
+  "subsystem": "unknown",
+  "vbios": "95.02.6C.00.82",
+  "sku_id": 43,
+  "contributed_by": "Jack (Discord)",
+  "consent": "shared for publication by Jack; masked KFUSE only",
+  "capture": "read-only 2026-12-10 via ad102_collect.py",
+  "kfuse": "masked",
+  "defect_profile": "1 defective TPC (GPC6 TPC5); FBP2/3 cut"
+}

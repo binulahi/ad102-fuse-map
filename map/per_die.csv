@@ -1,0 +1,4 @@
+pdi,card,contributor,sku_id,vbios,gpc_disable,fbp_disable,fbio_disable,ltc_disable,rop_disable,tpc_disabled_by_product,active_tpc,tpc_defective,tpc_reconfig,gpc_defective,healthy_tpc_min,healthy_tpc_max,ceiling_sm_min,ceiling_sm_max,enabled_gpcs,chain1_fields_matching,chain1_ones,chain1_unknown_bits
+1f7486178ce1cfbd,MSI AD102 RTX 4070 Ti SUPER,Jack (Discord),44,95.02.6C.00.82,63,48,48,3840,4095,38,33,0,1,0,71,72,142,144,6;7;8;9;10;11,12,115,-
+37c373b35d36e62e,ASUS PRIME-RTX4070TIS,binulahi (repo owner),42,95.02.6C.00.94,969,3,3,15,1044675,38,33,10,1,1,61,62,122,124,1;2;4;5;10;11,12,115,378
+df9c093c4205bdb5,AD102 RTX 4070 Ti SUPER (board partner unconfirmed),Jack (Discord),43,95.02.6C.00.82,95,12,12,240,13311,38,33,1,1,0,70,71,140,142,5;7;8;9;10;11,12,115,-
