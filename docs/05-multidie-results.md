@@ -34,6 +34,65 @@ If a glitch/burn campaign is attempted, **a clean die is worth far more than a h
 The ASUS card is the wrong risk target for maximum SM count. The highest-value next dumps are
 the owner's other two AD102 cards and any additional clean 4070 Ti S AD102 dies.
 
+## How certain are the TPC counts? (external anchors + coherence laws)
+
+This is the most load-bearing part of the ceiling table, so it is cross-checked against every
+dump available (3 repo cards + the 8-card shadow corpus), including the two 4090s whose shipped
+SM count is externally known.
+
+**External anchor — 4090:** with `active TPC = 72 − popcount(TPC_DISABLE) − popcount(RECONFIG)`:
+
+| card | TPC_DISABLE pop | RECONFIG pop | computed active TPC | known spec |
+|---|---|---|---|---|
+| 4090 `11f4` | 6 | 2 | **64** | 128 SM = 64 TPC ✔ |
+| 4090 `81ca` | 7 | 1 | **64** | 128 SM = 64 TPC ✔ |
+| all 4070 Ti S dumps | 38 | 1 | **33** | 66 SM = 33 TPC ✔ |
+
+This anchors three things at once: (a) there are **72 TPC sites** per AD102 (12 GPC × 6),
+(b) each set bit in a 6-bit `TPC_GPCn_DISABLE` field is exactly one TPC, and (c) the arithmetic
+`72 − disabled − reconfig` is the right model for the currently-active count.
+
+**Coherence laws across all 11 dumps (0 violations unless noted):**
+
+- `DEFECTIVE ⊆ DISABLE` per GPC — every defect-marked TPC is also disabled (as required for a
+  shippable card).
+- Whenever `GPC_DEFECTIVE` is set: `TPC_GPCn_DEFECTIVE = 0x3F`, `PES_GPCn_DEFECTIVE = 0x7`,
+  and that GPC's 2 ROP-defect bits = `0b11`. (The whole-GPC marker is internally coherent;
+  note this may be a binning convention for a killed GPC rather than six independent failures —
+  either way the GPC is unusable.)
+- 4070 Ti S / 4090 products each show exactly the expected `active TPC` (33 / 64).
+- One exception found: on `81ca`, GPC10 has `TPC_DEFECTIVE=0x3F` but `TPC_DISABLE_CP=0xC`.
+  So `*_DEFECTIVE` and `*_DISABLE_CP` are **not strict mirrors** in general; counts in this repo
+  use `*_DEFECTIVE` (+ `GPC_DEFECTIVE` for whole-GPC) as the defect indicator. On our three
+  cards the two agree exactly, so their numbers are unaffected.
+
+**What is still an assumption (not measured):**
+
+1. A fused "defective" mark means the TPC cannot function — factory classification, high
+   confidence, but not hardware-tested here (CMP/GA100 precedent shows some marked-defective
+   TPCs can run at reduced clocks).
+2. An unmarked TPC is usable after unlock — product-disabled-but-unmarked TPCs are assumed
+   healthy. This is the main assumption behind the 71/72 figures for the Jack dies.
+3. The single RECONFIG TPC's health is unknown on `df9c`/`1f74` (it is proven dead on `37c3`).
+   Ranges below account for it.
+4. Bit *order* within a 6-bit GPC mask is unverified (irrelevant to counts; matters only for
+   enabling a specific TPC).
+5. TPC = 2 SM is an architectural fact; enabling a TPC requires its GPC/PES/ROP plumbing to be
+   enabled too, which a valid unlock must handle.
+
+**Therefore the honest numbers are ranges:**
+
+| card | TPC sites | fused defective | RECONFIG | usable if markers correct | optimistic (+reconfig TPC alive) |
+|---|---|---|---|---|---|
+| `37c3` (ours) | 72 | 10 | 1 (proven dead) | **61 / 122 SM** | 62 / 124 SM (not reachable) |
+| `df9c` (Jack 1) | 72 | 1 | 1 | **70 / 140 SM** | 71 / 142 SM |
+| `1f74` (Jack 2) | 72 | 0 | 1 | **71 / 142 SM** | 72 / 144 SM |
+
+"The Jack cards have 72 and 71" and "mine has 62" are the optimistic, pre-RECONFIG-accounting
+figures; the defensible budgets are 71–72, 70–71, and 61–62 respectively.
+
+## Caveats
+
 ## Caveats
 
 - `df9c`'s original collector run had blank sysfs PCI metadata (collection quirk); identity is

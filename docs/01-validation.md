@@ -44,6 +44,16 @@ model; a parser and a copy of it.
 - `0xBADF` words in the BAR0 window are normal "blocked/unmapped readback" values.
 - Negative claims ("no software path") are only ever "all tested paths fail".
 
+## Case study: validating the GPC/TPC mapping and ceilings
+
+The GPC/TPC model is anchored externally: under `active = 72 − popcount(TPC_DISABLE) −
+popcount(RECONFIG)`, both 4090 dumps compute exactly **64 TPC / 128 SM**, which is the known
+RTX 4090 configuration, while every 4070 Ti S dump computes exactly **33 TPC / 66 SM**. Across
+11 dumps, `DEFECTIVE ⊆ DISABLE` holds without exception, and whenever `GPC_DEFECTIVE` is set the
+TPC/PES/ROP defect fields are coherently all-marked. This validates the field→TPC counting
+model. The remaining assumptions are about *usability* of marked/unmarked TPCs, not about the
+count mapping — see `docs/05-multidie-results.md` for the ranges and caveats.
+
 ## Falsification backlog
 
 1. New raw die with different SKU/cal/defect values (resolves ambiguous Chain-2 fields).

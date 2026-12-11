@@ -26,9 +26,9 @@ See **[STATUS.md](STATUS.md)** for the generated summary. At a glance:
 
 | PDI | card | note |
 |---|---|---|
-| `37c373b35d36e62e` | ASUS PRIME-RTX4070TIS | harvested die, 10 defective TPCs → 61–62 TPC ceiling |
-| `df9c093c4205bdb5` | Jack card #1 | one defective TPC → 70–71 TPC ceiling |
-| `1f7486178ce1cfbd` | Jack card #2 (MSI) | clean die, 0 defective TPCs → 71–72 TPC ceiling |
+| `37c373b35d36e62e` | ASUS PRIME-RTX4070TIS | harvested die, 10 defective TPCs → 61 usable TPC (122 SM); 62 only if its dead RECONFIG TPC worked |
+| `df9c093c4205bdb5` | Jack card #1 | one defective TPC → 70 usable TPC, 71 if its RECONFIG TPC is usable |
+| `1f7486178ce1cfbd` | Jack card #2 (MSI) | clean die, 0 defective TPCs → 71 usable TPC, 72 if its RECONFIG TPC is usable |
 
 Raw rows are published with **KFUSE rows `0x340–0x3FF` masked** — that block is the card's
 per-device HDCP key set and never belongs in a public repo. See [SECURITY.md](SECURITY.md).
