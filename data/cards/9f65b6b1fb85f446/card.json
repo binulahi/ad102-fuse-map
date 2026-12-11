@@ -1,0 +1,14 @@
+{
+  "pdi": "9f65b6b1fb85f446",
+  "card_model": "GALAX AD102 RTX 4070 Ti SUPER",
+  "vendor": "GALAX",
+  "device_id": "0x2689",
+  "subsystem": "0x1b4c:0x18d4",
+  "vbios": "95.02.6C.00.A5",
+  "sku_id": 43,
+  "contributed_by": "Jack (Discord)",
+  "consent": "shared for publication by Jack; masked KFUSE only",
+  "capture": "read-only 2026-12-11 via ad102_collect.py",
+  "kfuse": "masked",
+  "defect_profile": "GPC6 fully defective (TPC_DEFECTIVE=0x3f), GPC2 TPC0 defective; FBP2/3 cut"
+}
