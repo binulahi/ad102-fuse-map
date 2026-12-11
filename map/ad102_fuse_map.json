@@ -53,6 +53,31 @@
    "chain1_unknown_bits": "378"
   },
   {
+   "pdi": "9f65b6b1fb85f446",
+   "card": "GALAX AD102 RTX 4070 Ti SUPER",
+   "contributor": "Jack (Discord)",
+   "sku_id": 43,
+   "vbios": "95.02.6C.00.A5",
+   "gpc_disable": 95,
+   "fbp_disable": 12,
+   "fbio_disable": 12,
+   "ltc_disable": 240,
+   "rop_disable": 13311,
+   "tpc_disabled_by_product": 38,
+   "active_tpc": 33,
+   "tpc_defective": 7,
+   "tpc_reconfig": 1,
+   "gpc_defective": 1,
+   "healthy_tpc_min": 64,
+   "healthy_tpc_max": 65,
+   "ceiling_sm_min": 128,
+   "ceiling_sm_max": 130,
+   "enabled_gpcs": "5;7;8;9;10;11",
+   "chain1_fields_matching": 12,
+   "chain1_ones": 115,
+   "chain1_unknown_bits": "-"
+  },
+  {
    "pdi": "df9c093c4205bdb5",
    "card": "AD102 RTX 4070 Ti SUPER (board partner unconfirmed)",
    "contributor": "Jack (Discord)",
@@ -147,11 +172,11 @@
  "chain2": {
   "total_bits": 2508,
   "one_bits": 417,
-  "attributed_one_bits": 158,
-  "unique_fields": 46,
-  "ambiguous_fields": 128,
+  "attributed_one_bits": 165,
+  "unique_fields": 54,
+  "ambiguous_fields": 121,
   "ambiguous_same_value": 112,
-  "ambiguous_differing": 16,
+  "ambiguous_differing": 9,
   "resolved": [
    {
     "field": "NV_FUSE_OPT_ADC_CAL_GPC0",
@@ -160,6 +185,7 @@
     "position": 1508,
     "value_1f7486178ce1cfbd": 2304,
     "value_37c373b35d36e62e": 2691,
+    "value_9f65b6b1fb85f446": 2434,
     "value_df9c093c4205bdb5": 2757
    },
    {
@@ -169,6 +195,7 @@
     "position": 1526,
     "value_1f7486178ce1cfbd": 2243,
     "value_37c373b35d36e62e": 2505,
+    "value_9f65b6b1fb85f446": 23,
     "value_df9c093c4205bdb5": 2304
    },
    {
@@ -178,6 +205,7 @@
     "position": 1688,
     "value_1f7486178ce1cfbd": 3144,
     "value_37c373b35d36e62e": 2442,
+    "value_9f65b6b1fb85f446": 2816,
     "value_df9c093c4205bdb5": 2181
    },
    {
@@ -187,6 +215,7 @@
     "position": 1706,
     "value_1f7486178ce1cfbd": 2501,
     "value_37c373b35d36e62e": 13,
+    "value_9f65b6b1fb85f446": 2505,
     "value_df9c093c4205bdb5": 2180
    },
    {
@@ -196,6 +225,7 @@
     "position": 1544,
     "value_1f7486178ce1cfbd": 0,
     "value_37c373b35d36e62e": 2373,
+    "value_9f65b6b1fb85f446": 2765,
     "value_df9c093c4205bdb5": 2501
    },
    {
@@ -205,6 +235,7 @@
     "position": 1562,
     "value_1f7486178ce1cfbd": 2568,
     "value_37c373b35d36e62e": 2244,
+    "value_9f65b6b1fb85f446": 67,
     "value_df9c093c4205bdb5": 2768
    },
    {
@@ -214,6 +245,7 @@
     "position": 1580,
     "value_1f7486178ce1cfbd": 387,
     "value_37c373b35d36e62e": 2509,
+    "value_9f65b6b1fb85f446": 72,
     "value_df9c093c4205bdb5": 2508
    },
    {
@@ -223,6 +255,7 @@
     "position": 1598,
     "value_1f7486178ce1cfbd": 2256,
     "value_37c373b35d36e62e": 2500,
+    "value_9f65b6b1fb85f446": 2630,
     "value_df9c093c4205bdb5": 2502
    },
    {
@@ -232,6 +265,7 @@
     "position": 1616,
     "value_1f7486178ce1cfbd": 2307,
     "value_37c373b35d36e62e": 2434,
+    "value_9f65b6b1fb85f446": 2317,
     "value_df9c093c4205bdb5": 2760
    },
    {
@@ -241,6 +275,7 @@
     "position": 1634,
     "value_1f7486178ce1cfbd": 384,
     "value_37c373b35d36e62e": 2378,
+    "value_9f65b6b1fb85f446": 2316,
     "value_df9c093c4205bdb5": 3009
    },
    {
@@ -250,6 +285,7 @@
     "position": 1652,
     "value_1f7486178ce1cfbd": 0,
     "value_37c373b35d36e62e": 2316,
+    "value_9f65b6b1fb85f446": 2321,
     "value_df9c093c4205bdb5": 2627
    },
    {
@@ -259,6 +295,7 @@
     "position": 1670,
     "value_1f7486178ce1cfbd": 2502,
     "value_37c373b35d36e62e": 2316,
+    "value_9f65b6b1fb85f446": 2317,
     "value_df9c093c4205bdb5": 2761
    },
    {
@@ -268,6 +305,7 @@
     "position": 2011,
     "value_1f7486178ce1cfbd": 66322432,
     "value_37c373b35d36e62e": 66587520,
+    "value_9f65b6b1fb85f446": 66584590,
     "value_df9c093c4205bdb5": 66322435
    },
    {
@@ -277,6 +315,7 @@
     "position": 1724,
     "value_1f7486178ce1cfbd": 12,
     "value_37c373b35d36e62e": 2447,
+    "value_9f65b6b1fb85f446": 2437,
     "value_df9c093c4205bdb5": 2499
    },
    {
@@ -286,6 +325,7 @@
     "position": 2038,
     "value_1f7486178ce1cfbd": 8,
     "value_37c373b35d36e62e": 7,
+    "value_9f65b6b1fb85f446": 6,
     "value_df9c093c4205bdb5": 4
    },
    {
@@ -295,6 +335,7 @@
     "position": 2046,
     "value_1f7486178ce1cfbd": 128,
     "value_37c373b35d36e62e": 135,
+    "value_9f65b6b1fb85f446": 132,
     "value_df9c093c4205bdb5": 128
    },
    {
@@ -304,6 +345,7 @@
     "position": 930,
     "value_1f7486178ce1cfbd": 129,
     "value_37c373b35d36e62e": 224,
+    "value_9f65b6b1fb85f446": 224,
     "value_df9c093c4205bdb5": 224
    },
    {
@@ -313,6 +355,7 @@
     "position": 2357,
     "value_1f7486178ce1cfbd": 33,
     "value_37c373b35d36e62e": 208,
+    "value_9f65b6b1fb85f446": 16,
     "value_df9c093c4205bdb5": 0
    },
    {
@@ -322,6 +365,7 @@
     "position": 2372,
     "value_1f7486178ce1cfbd": 17,
     "value_37c373b35d36e62e": 16,
+    "value_9f65b6b1fb85f446": 0,
     "value_df9c093c4205bdb5": 0
    },
    {
@@ -331,6 +375,7 @@
     "position": 2387,
     "value_1f7486178ce1cfbd": 17,
     "value_37c373b35d36e62e": 0,
+    "value_9f65b6b1fb85f446": 0,
     "value_df9c093c4205bdb5": 0
    },
    {
@@ -340,6 +385,7 @@
     "position": 2402,
     "value_1f7486178ce1cfbd": 48,
     "value_37c373b35d36e62e": 240,
+    "value_9f65b6b1fb85f446": 16,
     "value_df9c093c4205bdb5": 0
    },
    {
@@ -349,6 +395,7 @@
     "position": 2417,
     "value_1f7486178ce1cfbd": 0,
     "value_37c373b35d36e62e": 240,
+    "value_9f65b6b1fb85f446": 224,
     "value_df9c093c4205bdb5": 240
    },
    {
@@ -358,6 +405,7 @@
     "position": 2432,
     "value_1f7486178ce1cfbd": 49,
     "value_37c373b35d36e62e": 0,
+    "value_9f65b6b1fb85f446": 0,
     "value_df9c093c4205bdb5": 17
    },
    {
@@ -367,6 +415,7 @@
     "position": 1172,
     "value_1f7486178ce1cfbd": 16,
     "value_37c373b35d36e62e": 0,
+    "value_9f65b6b1fb85f446": 0,
     "value_df9c093c4205bdb5": 4
    },
    {
@@ -376,6 +425,7 @@
     "position": 919,
     "value_1f7486178ce1cfbd": 192,
     "value_37c373b35d36e62e": 192,
+    "value_9f65b6b1fb85f446": 192,
     "value_df9c093c4205bdb5": 160
    },
    {
@@ -385,6 +435,7 @@
     "position": 2460,
     "value_1f7486178ce1cfbd": 78,
     "value_37c373b35d36e62e": 2892,
+    "value_9f65b6b1fb85f446": 2898,
     "value_df9c093c4205bdb5": 2891
    },
    {
@@ -394,6 +445,7 @@
     "position": 1231,
     "value_1f7486178ce1cfbd": 0,
     "value_37c373b35d36e62e": 0,
+    "value_9f65b6b1fb85f446": 0,
     "value_df9c093c4205bdb5": 255
    },
    {
@@ -403,6 +455,7 @@
     "position": 1247,
     "value_1f7486178ce1cfbd": 255,
     "value_37c373b35d36e62e": 0,
+    "value_9f65b6b1fb85f446": 0,
     "value_df9c093c4205bdb5": 0
    },
    {
@@ -412,6 +465,7 @@
     "position": 1203,
     "value_1f7486178ce1cfbd": 768,
     "value_37c373b35d36e62e": 0,
+    "value_9f65b6b1fb85f446": 0,
     "value_df9c093c4205bdb5": 48
    },
    {
@@ -421,6 +475,7 @@
     "position": 1267,
     "value_1f7486178ce1cfbd": 9865,
     "value_37c373b35d36e62e": 9865,
+    "value_9f65b6b1fb85f446": 9865,
     "value_df9c093c4205bdb5": 9865
    },
    {
@@ -430,6 +485,7 @@
     "position": 1283,
     "value_1f7486178ce1cfbd": 9929,
     "value_37c373b35d36e62e": 9929,
+    "value_9f65b6b1fb85f446": 9929,
     "value_df9c093c4205bdb5": 9929
    },
    {
@@ -439,6 +495,7 @@
     "position": 1380,
     "value_1f7486178ce1cfbd": 130016,
     "value_37c373b35d36e62e": 130016,
+    "value_9f65b6b1fb85f446": 130016,
     "value_df9c093c4205bdb5": 130016
    },
    {
@@ -448,6 +505,7 @@
     "position": 1412,
     "value_1f7486178ce1cfbd": 10485772,
     "value_37c373b35d36e62e": 10485772,
+    "value_9f65b6b1fb85f446": 10485772,
     "value_df9c093c4205bdb5": 10485772
    },
    {
@@ -457,7 +515,18 @@
     "position": 1148,
     "value_1f7486178ce1cfbd": 0,
     "value_37c373b35d36e62e": 49152,
+    "value_9f65b6b1fb85f446": 8192,
     "value_df9c093c4205bdb5": 0
+   },
+   {
+    "field": "NV_FUSE_OPT_SCI_BG_VOLTAGE",
+    "addr": "0x820108",
+    "width": 8,
+    "position": 1007,
+    "value_1f7486178ce1cfbd": 88,
+    "value_37c373b35d36e62e": 84,
+    "value_9f65b6b1fb85f446": 84,
+    "value_df9c093c4205bdb5": 86
    },
    {
     "field": "NV_FUSE_OPT_SKU_ID",
@@ -466,6 +535,7 @@
     "position": 2320,
     "value_1f7486178ce1cfbd": 44,
     "value_37c373b35d36e62e": 42,
+    "value_9f65b6b1fb85f446": 43,
     "value_df9c093c4205bdb5": 43
    },
    {
@@ -475,7 +545,18 @@
     "position": 841,
     "value_1f7486178ce1cfbd": 3,
     "value_37c373b35d36e62e": 3,
+    "value_9f65b6b1fb85f446": 3,
     "value_df9c093c4205bdb5": 4
+   },
+   {
+    "field": "NV_FUSE_OPT_TPC_GPC2_DISABLE_CP",
+    "addr": "0x8205F4",
+    "width": 6,
+    "position": 1052,
+    "value_1f7486178ce1cfbd": 0,
+    "value_37c373b35d36e62e": 0,
+    "value_9f65b6b1fb85f446": 1,
+    "value_df9c093c4205bdb5": 0
    },
    {
     "field": "NV_FUSE_OPT_TPC_GPC6_DISABLE_CP",
@@ -484,6 +565,7 @@
     "position": 1076,
     "value_1f7486178ce1cfbd": 0,
     "value_37c373b35d36e62e": 16,
+    "value_9f65b6b1fb85f446": 0,
     "value_df9c093c4205bdb5": 32
    },
    {
@@ -493,6 +575,7 @@
     "position": 1082,
     "value_1f7486178ce1cfbd": 0,
     "value_37c373b35d36e62e": 63,
+    "value_9f65b6b1fb85f446": 0,
     "value_df9c093c4205bdb5": 0
    },
    {
@@ -502,6 +585,7 @@
     "position": 1717,
     "value_1f7486178ce1cfbd": 1,
     "value_37c373b35d36e62e": 0,
+    "value_9f65b6b1fb85f446": 1,
     "value_df9c093c4205bdb5": 1
    },
    {
@@ -511,6 +595,7 @@
     "position": 1016,
     "value_1f7486178ce1cfbd": 86,
     "value_37c373b35d36e62e": 84,
+    "value_9f65b6b1fb85f446": 82,
     "value_df9c093c4205bdb5": 85
    },
    {
@@ -520,6 +605,7 @@
     "position": 2244,
     "value_1f7486178ce1cfbd": 86,
     "value_37c373b35d36e62e": 83,
+    "value_9f65b6b1fb85f446": 83,
     "value_df9c093c4205bdb5": 85
    },
    {
@@ -529,6 +615,37 @@
     "position": 2252,
     "value_1f7486178ce1cfbd": 31,
     "value_37c373b35d36e62e": 1,
+    "value_9f65b6b1fb85f446": 31,
+    "value_df9c093c4205bdb5": 1
+   },
+   {
+    "field": "NV_FUSE_OPT_TS_CAL_OFFSET_1",
+    "addr": "0x821010",
+    "width": 5,
+    "position": 2257,
+    "value_1f7486178ce1cfbd": 1,
+    "value_37c373b35d36e62e": 0,
+    "value_9f65b6b1fb85f446": 31,
+    "value_df9c093c4205bdb5": 0
+   },
+   {
+    "field": "NV_FUSE_OPT_TS_CAL_OFFSET_10",
+    "addr": "0x82110C",
+    "width": 5,
+    "position": 2302,
+    "value_1f7486178ce1cfbd": 2,
+    "value_37c373b35d36e62e": 1,
+    "value_9f65b6b1fb85f446": 0,
+    "value_df9c093c4205bdb5": 1
+   },
+   {
+    "field": "NV_FUSE_OPT_TS_CAL_OFFSET_2",
+    "addr": "0x821014",
+    "width": 5,
+    "position": 2262,
+    "value_1f7486178ce1cfbd": 1,
+    "value_37c373b35d36e62e": 0,
+    "value_9f65b6b1fb85f446": 31,
     "value_df9c093c4205bdb5": 1
    },
    {
@@ -538,6 +655,7 @@
     "position": 2267,
     "value_1f7486178ce1cfbd": 1,
     "value_37c373b35d36e62e": 0,
+    "value_9f65b6b1fb85f446": 30,
     "value_df9c093c4205bdb5": 31
    },
    {
@@ -547,6 +665,7 @@
     "position": 2272,
     "value_1f7486178ce1cfbd": 1,
     "value_37c373b35d36e62e": 2,
+    "value_9f65b6b1fb85f446": 0,
     "value_df9c093c4205bdb5": 31
    },
    {
@@ -556,6 +675,17 @@
     "position": 2282,
     "value_1f7486178ce1cfbd": 31,
     "value_37c373b35d36e62e": 2,
+    "value_9f65b6b1fb85f446": 1,
+    "value_df9c093c4205bdb5": 0
+   },
+   {
+    "field": "NV_FUSE_OPT_TS_CAL_OFFSET_7",
+    "addr": "0x821028",
+    "width": 5,
+    "position": 2287,
+    "value_1f7486178ce1cfbd": 1,
+    "value_37c373b35d36e62e": 0,
+    "value_9f65b6b1fb85f446": 2,
     "value_df9c093c4205bdb5": 0
    },
    {
@@ -565,7 +695,28 @@
     "position": 2292,
     "value_1f7486178ce1cfbd": 31,
     "value_37c373b35d36e62e": 2,
+    "value_9f65b6b1fb85f446": 0,
     "value_df9c093c4205bdb5": 1
+   },
+   {
+    "field": "NV_FUSE_OPT_TS_CAL_OFFSET_9",
+    "addr": "0x82109C",
+    "width": 5,
+    "position": 2297,
+    "value_1f7486178ce1cfbd": 1,
+    "value_37c373b35d36e62e": 1,
+    "value_9f65b6b1fb85f446": 2,
+    "value_df9c093c4205bdb5": 0
+   },
+   {
+    "field": "NV_FUSE_OPT_UPHY_PLL_BANDGAP_TRIM_NVHS_1",
+    "addr": "0x820304",
+    "width": 3,
+    "position": 2125,
+    "value_1f7486178ce1cfbd": 5,
+    "value_37c373b35d36e62e": 5,
+    "value_9f65b6b1fb85f446": 4,
+    "value_df9c093c4205bdb5": 4
    }
   ]
  },
