@@ -12,6 +12,12 @@ Open problems are tracked as GitHub Issues. Milestones below are the intended pa
 - [x] Chain-2 cross-die attribution baseline (158/417 one-bits, 46 fields)
 - [x] Per-die defect atlas and unlock ceilings
 
+## v0.1.x — map exports (done in v0.2.0)
+
+- [x] Register/bitfield name export, fixed-row map, per-card named fuses, FF/IFF records
+- [x] Bit-level Chain-1/Chain-2 maps, Chain-23/33 table, lock-stack measured map
+- [x] Glossary/field dictionary, errata page, prior-work attribution, contributors/citation
+
 ## v0.2 — finish the map
 
 - [ ] One reference raw dump from a **4090 / 4090 D / RTX 6000 Ada / L40/L40S** (resolves the

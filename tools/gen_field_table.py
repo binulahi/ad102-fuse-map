@@ -21,7 +21,7 @@ def main():
     regs = {}
     for m in re.finditer(r"^#define\s+(NV_FUSE_\w+)\s+(0x[0-9a-fA-F]+)\s*/\*\s*([R-][W-][^\s*]{2,3})\s*\*/", text, re.M):
         nm, addr = m.group(1), int(m.group(2), 16)
-        if "__" not in nm:
+        if "__" not in nm and addr >= 0x820000:
             regs.setdefault(nm, {"addr": addr})
     field_w = {}
     for m in re.finditer(r"^#define\s+(NV_FUSE_\w+)_DATA\s+(\d+):(\d+)", text, re.M):
@@ -50,8 +50,23 @@ def main():
     fuseless = [{"name": nm, "addr": r["addr"], "width": r["width"]}
                 for nm, r in sorted(regs.items())
                 if nm.startswith("NV_FUSE_OPT_") and nm not in pri and "width" in r]
+    # every register data field (status/control/plm/opt/...), not just fixed rows:
+    register_fields = []
+    for m in re.finditer(r"^#define\s+(NV_FUSE_\w+)_DATA\s+(\d+):(\d+)", text, re.M):
+        field, hi, lo = m.group(1), int(m.group(2)), int(m.group(3))
+        if field in pri:
+            continue
+        r = regs.get(field)
+        if not r:
+            continue
+        if r["addr"] < 0x820000:
+            continue
+        register_fields.append({"field": field, "register": field,
+                                "addr": r["addr"], "hi": hi, "lo": lo,
+                                "width": hi - lo + 1})
     old = json.loads(OUT.read_text())
-    old.update({"registers": regs, "fixed_fields": fixed, "fuseless_fields": fuseless})
+    old.update({"registers": regs, "fixed_fields": fixed, "fuseless_fields": fuseless,
+                "register_fields": register_fields})
     OUT.write_text(json.dumps(old, separators=(",", ":")) + "\n")
     print(f"regenerated {OUT}: {len(fixed)} fixed, {len(fuseless)} fuseless fields")
 

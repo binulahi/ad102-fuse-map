@@ -20,6 +20,10 @@ jobs:
         run: python3 tools/verify_card.py
       - name: Rebuild map/status/site
         run: python3 tools/analyze_cards.py
+      - name: Export extended maps and per-card files
+        run: python3 tools/export_maps.py
+      - name: Repository hygiene (no blobs/keys/unmasked KFUSE)
+        run: python3 tools/repo_guard.py
       - name: Generated files must be up to date
         run: |
           if ! git diff --exit-code; then

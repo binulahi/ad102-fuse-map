@@ -40,7 +40,13 @@ per-device HDCP key set and never belongs in a public repo. See [SECURITY.md](SE
 - [`map/chain1_floorsweep.csv`](map/chain1_floorsweep.csv) — validated floorsweep field table
 - [`map/chain2_attribution.csv`](map/chain2_attribution.csv) — uniquely located Chain-2 fields
 - [`map/chain2_ambiguous.csv`](map/chain2_ambiguous.csv) — remaining ambiguity and why
-- [`tools/field_table.json`](tools/field_table.json) — derived field/alias coordinates used by the verifier
+- [`map/register_map.csv`](map/register_map.csv) — every NV_FUSE register: address, width, class
+- [`map/register_fields.csv`](map/register_fields.csv) — every register bitfield name/position
+- [`map/fixed_row_map.csv`](map/fixed_row_map.csv) — fixed-row alias slices + per-card values
+- [`map/chain1_bits.csv`](map/chain1_bits.csv) / [`map/chain2_coverage.csv`](map/chain2_coverage.csv) — bit-by-bit chains
+- [`map/security_registers.csv`](map/security_registers.csv) — PLM/DSOV/debug registers per card
+- [`tools/field_table.json`](tools/field_table.json) — derived field/alias coordinates used by the tools
+- per-card named fuses, FF/IFF records and plain windows under [`data/cards/`](data/cards/)
 
 ## Tools
 
@@ -77,10 +83,31 @@ Start with [docs/00-methodology.md](docs/00-methodology.md), then
 [04-chain2-status.md](docs/04-chain2-status.md) and [05-multidie-results.md](docs/05-multidie-results.md).
 Open behavioural questions: [06-rtl-gating-open.md](docs/06-rtl-gating-open.md);
 hardware campaign methodology: [07-hardware-campaign.md](docs/07-hardware-campaign.md).
+Also: [08-lock-stack-map.md](docs/08-lock-stack-map.md) (measured PLM/DSOV state),
+[09-glossary-and-field-dictionary.md](docs/09-glossary-and-field-dictionary.md),
+[10-iff-and-aux-chains.md](docs/10-iff-and-aux-chains.md),
+[11-errata-and-provenance.md](docs/11-errata-and-provenance.md) (corrected GA100/Ampere claims),
+[12-related-work.md](docs/12-related-work.md) (prior public map by Kit/nvmmonkey).
+
+## What is not in this repo (yet)
+
+This is a validated map and corpus, not a complete reverse-engineered database:
+
+- **Chain-2 is incomplete:** 158/417 bits attributed; 128 fields still ambiguous (112 of them
+  constant across the current three dies). More raw dies are needed.
+- **No functional/behavioural truth table:** the RTL gating and post-glitch behaviour are not
+  measured. Ceilings are fuse-derived, not tested.
+- **No board/power docs:** board taps, VRM and memory-pad details are not published yet (they
+  need verification and depend on the physical card).
+- **No field descriptions for all 1,554 registers:** names/positions/classes are exported, but
+  semantic descriptions exist only where measured.
+- **No KFUSE key material, VBIOS images, vendor source text, or destructive procedures** — by
+  policy (see [`SECURITY.md`](SECURITY.md)).
 
 ## License & attribution
 
 Code and documentation: MIT (see [LICENSE](LICENSE)). Data contributed by card owners;
-see [NOTICE](NOTICE). Field names/offsets are derived coordinates cross-validated against
+see [NOTICE](NOTICE) and [CONTRIBUTORS.md](CONTRIBUTORS.md). Prior public shadow map by
+**Kit/nvmmonkey** (MIT): see [docs/12-related-work.md](docs/12-related-work.md). Field names/offsets are derived coordinates cross-validated against
 independent hardware reads; no proprietary source text is included. Not affiliated with NVIDIA.
 

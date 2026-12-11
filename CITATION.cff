@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this fuse map or data, please cite this repository and its upstream source."
+title: "AD102 fuse map: validated AD102 fuse map, multi-die differential results and masked dumps"
+abstract: >-
+  Read-only fuse map for NVIDIA AD102 (Ada Lovelace), with validated fixed-row and Chain-1
+  floorsweep mappings, cross-die Chain-2 attribution, masked raw row dumps and open problems.
+authors:
+  - family-names: "binulahi"
+    alias: "binulahi"
+repository-code: "https://github.com/binulahi/ad102-fuse-map"
+license: MIT
+type: software
+keywords:
+  - AD102
+  - RTX 4070 Ti SUPER
+  - fuse map
+  - Ada Lovelace
+  - reverse engineering
+references:
+  - type: software
+    title: "ad102-fuse-map (prior public shadow map)"
+    authors:
+      - family-names: "Kit"
+        alias: "nvmmonkey"
+    repository-code: "https://github.com/nvmmonkey/ad102-fuse-map"
+    license: MIT
