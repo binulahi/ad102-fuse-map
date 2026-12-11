@@ -23,6 +23,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 tools/analyze_cards.py
+      - run: python3 tools/export_maps.py
+      - run: python3 tools/build_site.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

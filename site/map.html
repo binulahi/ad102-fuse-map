@@ -1,0 +1,16 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Fuse map · AD102 fuse map</title><link rel=stylesheet href="assets/style.css"></head><body>
+<header class=top><div class=wrap><a class=brand href=index.html><b>AD102</b> fuse map</a><nav><a class="" href="index.html">Overview</a><a class="" href="cards.html">Cards</a><a class="active" href="map.html">Fuse map</a><a class="" href="chain1.html">Chain 1</a><a class="" href="chain2.html">Chain 2</a><a class="" href="open.html">Open problems</a><a class="" href="contribute.html">Contribute</a></nav>
+<a class=gh href="https://github.com/binulahi/ad102-fuse-map">GitHub ↗</a></div></header><main class=wrap><h1>Fuse map browser</h1><p class=lead>Searchable exports of the derived register map.</p>
+<div class=tabs id=tabs><button data-tab=registers class=on>Registers (1,554)</button><button data-tab=fields>Bitfields (613)</button>
+<button data-tab=fixed>Fixed rows (860)</button><button data-tab=security>Security / PLM</button><button data-tab=row0>Row 0</button></div>
+<div id=tab-registers class="tabpane on"><div class=tablecard id=table-registers></div><p class=muted><a href="https://github.com/binulahi/ad102-fuse-map/blob/main/map/register_map.csv">register_map.csv</a> · address, width, kind and class flags.</p></div>
+<div id=tab-fields class=tabpane><div class=tablecard id=table-fields></div><p class=muted><a href="https://github.com/binulahi/ad102-fuse-map/blob/main/map/register_fields.csv">register_fields.csv</a> · named bitfields for STATUS/CTRL/PLM/OPT registers.</p></div>
+<div id=tab-fixed class=tabpane><div class=tablecard id=table-fixed></div><p class=muted><a href="https://github.com/binulahi/ad102-fuse-map/blob/main/map/fixed_row_map.csv">fixed_row_map.csv</a> · PRI/RED alias slices + per-die values.</p></div>
+<div id=tab-security class=tabpane><div class=tablecard id=table-security></div><p class=muted><a href="https://github.com/binulahi/ad102-fuse-map/blob/main/map/security_registers.csv">security_registers.csv</a> · PLM/security/override/debug registers with live values.</p></div>
+<div id=tab-row0 class=tabpane><div class=tablecard id=table-row0></div><p class=muted><a href="https://github.com/binulahi/ad102-fuse-map/blob/main/map/row0_bits.csv">row0_bits.csv</a> · fuse row-0 security bits; DSOV is bit 2.</p></div></main>
+<footer class=wrap><p>Read-only research. No fuse programming, glitch procedures, VBIOS images, vendor source or
+key material. Data: masked AD102 dies. MIT. Prior shadow map by <a href="https://github.com/nvmmonkey/ad102-fuse-map">Kit/nvmmonkey</a> (MIT).</p>
+<p><a href="https://github.com/binulahi/ad102-fuse-map/blob/main/LICENSE">License</a> · <a href="https://github.com/binulahi/ad102-fuse-map/blob/main/NOTICE">Notice</a> ·
+<a href="https://github.com/binulahi/ad102-fuse-map">Source</a> · <a href="https://github.com/binulahi/ad102-fuse-map/releases">Releases</a></p></footer>
+<script src="assets/app.js"></script><script>initTabs();</script></body></html>

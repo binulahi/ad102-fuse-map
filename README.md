@@ -62,6 +62,14 @@ Everything is pure Python 3 (stdlib only), read-only:
 
 Validation in CI: every dataset is re-verified and the generated files must match the commit.
 
+## Pages
+
+The GitHub Pages site is generated from these artifacts:
+[overview](https://binulahi.github.io/ad102-fuse-map/) · [cards & defect atlas](https://binulahi.github.io/ad102-fuse-map/cards.html) ·
+[searchable fuse map](https://binulahi.github.io/ad102-fuse-map/map.html) · [Chain 1](https://binulahi.github.io/ad102-fuse-map/chain1.html) ·
+[Chain 2](https://binulahi.github.io/ad102-fuse-map/chain2.html) · [open problems](https://binulahi.github.io/ad102-fuse-map/open.html) ·
+[contribute](https://binulahi.github.io/ad102-fuse-map/contribute.html).
+
 ## Contribute a dump
 
 If you own an AD102 card (RTX 4070 Ti SUPER *AD102* `10de:2689`, RTX 4090 / 4090 D,

@@ -22,6 +22,8 @@ jobs:
         run: python3 tools/analyze_cards.py
       - name: Export extended maps and per-card files
         run: python3 tools/export_maps.py
+      - name: Build Pages site
+        run: python3 tools/build_site.py
       - name: Repository hygiene (no blobs/keys/unmasked KFUSE)
         run: python3 tools/repo_guard.py
       - name: Generated files must be up to date

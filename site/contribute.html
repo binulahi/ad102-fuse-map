@@ -1,0 +1,22 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Contribute · AD102 fuse map</title><link rel=stylesheet href="assets/style.css"></head><body>
+<header class=top><div class=wrap><a class=brand href=index.html><b>AD102</b> fuse map</a><nav><a class="" href="index.html">Overview</a><a class="" href="cards.html">Cards</a><a class="" href="map.html">Fuse map</a><a class="" href="chain1.html">Chain 1</a><a class="" href="chain2.html">Chain 2</a><a class="" href="open.html">Open problems</a><a class="active" href="contribute.html">Contribute</a></nav>
+<a class=gh href="https://github.com/binulahi/ad102-fuse-map">GitHub ↗</a></div></header><main class=wrap><h1>Contribute a raw dump</h1><p class=lead>The highest-value contribution is a read-only 1024-row dump from another AD102 die.
+No fuse writes, no firmware changes, no driver patching.</p><section class=cols>
+<div class=cardbox><h2>Collect</h2><ol><li>Linux host; root only for BAR0. Python 3 stdlib.</li><li><a class=btn href="downloads/ad102_rowdump_kit.tar.gz">Download read-only dump kit (11 KiB)</a>
+<pre>tar xzf ad102_rowdump_kit.tar.gz
+sudo ./ad102_rowdump_kit/run.sh</pre></li><li>Auto-detects AD102, reads 1024 rows + the 6144-dword window, verifies, prints <code>ad102_&lt;pdi&gt;_bundle.tar.gz</code>.</li>
+<li>Open a PR adding <code>data/cards/&lt;PDI&gt;/</code>.</li></ol></div>
+<div class=cardbox><h2>Rules</h2><ul class=cross><li><b>KFUSE rows 0x340–0x3FF must be zeroed.</b></li>
+<li>No VBIOS/ROM images, vendor source text, keys or personal data.</li><li>Record consent/identity in card.json.</li>
+<li>CI re-verifies every dataset and rejects stale generated files.</li></ul>
+<a class=btn href="https://github.com/binulahi/ad102-fuse-map/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>
+<a class=btn href="https://github.com/binulahi/ad102-fuse-map/blob/main/dump/REQUEST.md">Dump request</a></div></section>
+<h2>Validation every dump gets</h2><ul class=check><li>1024/1024 rows; PDI reconstructed and matched.</li>
+<li>860 fixed fields decoded vs live shadow (806 readable matches, 5 known exceptions).</li>
+<li>682/682 PRI/RED redundancy copies agree.</li><li>KFUSE masking enforced by CI.</li></ul></main>
+<footer class=wrap><p>Read-only research. No fuse programming, glitch procedures, VBIOS images, vendor source or
+key material. Data: masked AD102 dies. MIT. Prior shadow map by <a href="https://github.com/nvmmonkey/ad102-fuse-map">Kit/nvmmonkey</a> (MIT).</p>
+<p><a href="https://github.com/binulahi/ad102-fuse-map/blob/main/LICENSE">License</a> · <a href="https://github.com/binulahi/ad102-fuse-map/blob/main/NOTICE">Notice</a> ·
+<a href="https://github.com/binulahi/ad102-fuse-map">Source</a> · <a href="https://github.com/binulahi/ad102-fuse-map/releases">Releases</a></p></footer>
+<script src="assets/app.js"></script></body></html>

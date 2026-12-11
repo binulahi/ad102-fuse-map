@@ -209,6 +209,34 @@ for b in range(32):
     row0_rows.append(row)
 write_csv(MAP_DIR / "row0_bits.csv", ["bit"] + [f"value_{p}" for p in PDIS], row0_rows)
 
+# per-GPC detail table (floorsweep/defect view for the site and for analysis)
+def reg(c, addr):
+    v = c["win"].get(addr)
+    return 0 if v is None or (v >> 16) == 0xBADF else v
+
+gpc_rows = []
+for c in CARDS:
+    gdis = reg(c, TABLE["registers"]["NV_FUSE_OPT_GPC_DISABLE"]["addr"]) if "NV_FUSE_OPT_GPC_DISABLE" in TABLE["registers"] else 0
+    gdef = reg(c, TABLE["registers"]["NV_FUSE_OPT_GPC_DEFECTIVE"]["addr"]) if "NV_FUSE_OPT_GPC_DEFECTIVE" in TABLE["registers"] else 0
+    ropdef = reg(c, TABLE["registers"]["NV_FUSE_OPT_ROP_DEFECTIVE"]["addr"]) if "NV_FUSE_OPT_ROP_DEFECTIVE" in TABLE["registers"] else 0
+    for g in range(12):
+        def R(n):
+            r = TABLE["registers"].get(n)
+            return reg(c, r["addr"]) if r else 0
+        gpc_rows.append({
+            "pdi": c["pdi"], "gpc": g,
+            "gpc_disabled": (gdis >> g) & 1, "gpc_defective": (gdef >> g) & 1,
+            "tpc_disable": R(f"NV_FUSE_OPT_TPC_GPC{g}_DISABLE") & 0x3F,
+            "tpc_defective": R(f"NV_FUSE_OPT_TPC_GPC{g}_DEFECTIVE") & 0x3F,
+            "tpc_disable_cp": R(f"NV_FUSE_OPT_TPC_GPC{g}_DISABLE_CP") & 0x3F,
+            "tpc_reconfig": R(f"NV_FUSE_OPT_TPC_GPC{g}_RECONFIG") & 0x3F,
+            "pes_defective": R(f"NV_FUSE_OPT_PES_GPC{g}_DEFECTIVE") & 0x7,
+            "rop_defective": (ropdef >> (2 * g)) & 0x3,
+        })
+write_csv(MAP_DIR / "per_gpc.csv",
+          ["pdi", "gpc", "gpc_disabled", "gpc_defective", "tpc_disable", "tpc_defective",
+           "tpc_disable_cp", "tpc_reconfig", "pes_defective", "rop_defective"], gpc_rows)
+
 # ---------------------------------------------------------------- per-card files
 kfuse_reg_addrs = {f"0x{r['addr']:06X}" for name, r in TABLE["registers"].items() if "KFUSE" in name}
 for c in CARDS:
