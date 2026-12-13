@@ -1,0 +1,19 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Fuse map · AD102 fuse map</title><link rel=stylesheet href="assets/style.css"></head><body>
+<header class=top><div class=wrap><a class=brand href=index.html><b>AD102</b> fuse map</a><nav><a class="" href="index.html">Overview</a><a class="" href="cards.html">Cards</a><a class="active" href="map.html">Fuse map</a><a class="" href="chain1.html">Chain 1</a><a class="" href="chain2.html">Chain 2</a><a class="" href="open.html">Open problems</a><a class="" href="contribute.html">Contribute</a></nav>
+<a class=gh href="https://github.com/binulahi/ad102-fuse-map">GitHub ↗</a></div></header><main class=wrap><h1>Fuse map browser</h1><p class=lead>Searchable clean-room exports of hardware-validated AD102 registers, decoded PLMs, and raw fixed rows.</p>
+<div class=tabs id=tabs>
+<button data-tab=empirical class=on>Empirical registers (280)</button>
+<button data-tab=security>Security / PLM (30)</button>
+<button data-tab=fixed>Fixed rows 0x000–0x143 (324)</button>
+<button data-tab=row0>Row 0 (32 bits)</button></div>
+<div id=tab-empirical class="tabpane on"><div class=tablecard id=table-empirical></div><p class=muted><a href="https://github.com/binulahi/ad102-fuse-map/blob/main/map/empirical_registers.csv">empirical_registers.csv</a> · hardware-validated offsets, widths, classes, and live BAR0 values across all 4 dies.</p></div>
+<div id=tab-security class=tabpane><div class=tablecard id=table-security></div><p class=muted><a href="https://github.com/binulahi/ad102-fuse-map/blob/main/map/security_registers.csv">security_registers.csv</a> · controller, security, and PLM registers with accurate bit-level PLM decoding (bits 3:0 read, 7:4 write, 27:8 source mask).</p></div>
+<div id=tab-fixed class=tabpane><div class=tablecard id=table-fixed></div><p class=muted><a href="https://github.com/binulahi/ad102-fuse-map/blob/main/map/fixed_row_parity.csv">fixed_row_parity.csv</a> · raw fixed rows 0x000..0x143 across all dies; rows 0..105 satisfy 53/53 even==odd parity.</p></div>
+<div id=tab-row0 class=tabpane><div class=tablecard id=table-row0></div><p class=muted><a href="https://github.com/binulahi/ad102-fuse-map/blob/main/map/row0_bits.csv">row0_bits.csv</a> · raw row-0 fuse bits (0x24D55E87 on all 4 observed dies).</p></div></main>
+<footer class=wrap><p>Strict clean-room, read-only hardware documentation. No fuse programming, bypass procedures,
+VBIOS images, vendor headers, or key material. Data: KFUSE-masked AD102 dies. MIT. Prior shadow map by
+<a href="https://github.com/nvmmonkey/ad102-fuse-map">Kit/nvmmonkey</a> (MIT).</p>
+<p><a href="https://github.com/binulahi/ad102-fuse-map/blob/main/LICENSE">License</a> · <a href="https://github.com/binulahi/ad102-fuse-map/blob/main/NOTICE">Notice</a> ·
+<a href="https://github.com/binulahi/ad102-fuse-map">Source</a> · <a href="https://github.com/binulahi/ad102-fuse-map/releases">Releases</a></p></footer>
+<script src="assets/app.js"></script><script>initTabs();</script></body></html>

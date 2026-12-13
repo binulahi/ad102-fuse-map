@@ -1,0 +1,32 @@
+# NOTICE
+
+This repository is an independent, clean-room, read-only hardware research project. It is not
+affiliated with, endorsed by, or sponsored by NVIDIA Corporation.
+
+## Clean-room statement
+
+Every register offset, width, bit layout, and PLM decoding in this repository
+(`tools/empirical_schema.py` and generated `map/*.csv` files) is independently measured and
+cross-validated against physical AD102 hardware captures and public MIT-licensed AD102 shadow
+anchors (`nvmmonkey/ad102-fuse-map`). No proprietary vendor source code, vendor headers, bulk
+header-derived coordinate tables, firmware binaries, signing material, or KFUSE/HDCP key
+material is included or redistributed.
+
+## Data attribution
+
+- `37c373b35d36e62e` — contributed by **binulahi** (repository owner), ASUS PRIME-RTX4070TIS.
+- `df9c093c4205bdb5` — contributed by **Jack** (Discord), GALAX AD102 RTX 4070 Ti SUPER.
+- `1f7486178ce1cfbd` — contributed by **Jack** (Discord), MSI AD102 RTX 4070 Ti SUPER.
+- `9f65b6b1fb85f446` — contributed by **Jack** / **dogethdev** (PR #11), GALAX AD102 RTX 4070
+  Ti SUPER.
+
+All datasets are published with owner permission and with KFUSE rows `0x340..0x3FF` zeroed.
+
+## Trademarks
+
+NVIDIA, GeForce, RTX, Ada Lovelace, and related marks are trademarks of NVIDIA Corporation.
+Product names are used solely to identify physical hardware.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

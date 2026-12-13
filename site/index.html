@@ -1,0 +1,41 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Overview · AD102 fuse map</title><link rel=stylesheet href="assets/style.css"></head><body>
+<header class=top><div class=wrap><a class=brand href=index.html><b>AD102</b> fuse map</a><nav><a class="active" href="index.html">Overview</a><a class="" href="cards.html">Cards</a><a class="" href="map.html">Fuse map</a><a class="" href="chain1.html">Chain 1</a><a class="" href="chain2.html">Chain 2</a><a class="" href="open.html">Open problems</a><a class="" href="contribute.html">Contribute</a></nav>
+<a class=gh href="https://github.com/binulahi/ad102-fuse-map">GitHub ↗</a></div></header><main class=wrap><section class=hero><p class=eyebrow>Ada Lovelace · AD102-A1 · Strict Clean-Room Read-Only Map</p>
+<h1>AD102 fuse map</h1><p class=lead>Hardware-validated, read-only fuse map for NVIDIA AD102 (RTX 4090 / RTX 4070 Ti SUPER AD102):
+empirical fixed-row parity, 100% Chain-1 floorsweep decoding, cross-die Chain-2 differential attribution,
+decoded PLM lock registers, and per-die silicon defect inventories.</p>
+<div class=badges><span class=badge>4 raw dies</span><span class=badge>280 empirical registers</span>
+<span class=badge>Chain 1 · 14/14 (115/115 bits)</span><span class=badge>Chain 2 · 165/417</span><span class=badge>MIT</span></div></section>
+<section class=stats><div class=stat><b>4</b><span>raw AD102 dies</span></div>
+<div class=stat><b>280</b><span>empirical registers</span></div><div class=stat><b>14/14</b><span>Chain-1 fields</span></div>
+<div class=stat><b>165/417</b><span>Chain-2 one-bits</span></div><div class=stat><b>53</b><span>Chain-2 fields located</span></div>
+<div class=stat><b>18</b><span>fused defective TPCs</span></div></section>
+<h2>Cards</h2><table class=data><thead><tr><th>PDI</th><th>card</th><th>SKU</th><th>VBIOS</th><th>active TPC</th>
+<th>defective TPC</th><th>unmarked silicon</th></tr></thead><tbody><tr><td><code>1f7486178ce1cf…</code></td><td>MSI AD102 RTX 4070 Ti SUPER</td><td>44</td><td><code>95.02.6C.00.3E</code></td><td>33</td><td>0</td><td><b>71–72</b> TPC<br><span class=muted>142–144 SM</span></td></tr><tr><td><code>37c373b35d36e6…</code></td><td>ASUS PRIME-RTX4070TIS</td><td>42</td><td><code>95.02.6C.00.94</code></td><td>33</td><td>10</td><td><b>61–62</b> TPC<br><span class=muted>122–124 SM</span></td></tr><tr><td><code>9f65b6b1fb85f4…</code></td><td>GALAX AD102 RTX 4070 Ti SUPER</td><td>43</td><td><code>95.02.6C.00.A5</code></td><td>33</td><td>7</td><td><b>64–65</b> TPC<br><span class=muted>128–130 SM</span></td></tr><tr><td><code>df9c093c4205bd…</code></td><td>GALAX AD102 RTX 4070 Ti SUPER</td><td>43</td><td><code>95.02.6C.00.82</code></td><td>33</td><td>1</td><td><b>70–71</b> TPC<br><span class=muted>140–142 SM</span></td></tr></tbody></table>
+<p class=muted>Unmarked silicon = TPCs not flagged in <code>OPT_TPC_GPC*_DEFECTIVE</code> (min excludes the die's
+<code>RECONFIG</code> TPC; max includes it). These are read-only fuse-inventory counts, not tested hardware configurations.
+See <a href=cards.html>Cards</a>.</p>
+<section class=cols><div class=cardbox><h2>Validated</h2><ul class=check>
+<li>Fixed-row parity: 53/53 even/odd redundant pairs agree across rows <code>0..105</code> on every die; on-die IFF rows <code>0x2E3..0x33F</code> are byte-identical across all 4 dies.</li>
+<li>Chain 1: 14/14 fields match live BAR0 shadows on all 4 dies; 0 unmapped set bits; 12/12 GPCs close via <code>STATUS_OPT_TPC == RAW | RECONFIG</code>.</li>
+<li>GPC/TPC model anchored externally: public RTX 4090 dumps compute 64 TPC / 128 SM; every RTX 4070 Ti SUPER AD102 computes 33 TPC / 66 SM.</li>
+<li>64-bit PDI reconstructed from raw rows (<code>172..174</code>) and matched to live BAR0 (<code>0x820344/48</code>) for every dataset.</li></ul></div>
+<div class=cardbox><h2>Open mapping gaps</h2><ul class=cross>
+<li>Non-<code>2689</code> raw dies needed: 543 unmapped non-zero BAR0 offsets are constant across all current 4070 Ti SUPER dies (need a 4090 / 4090 D / 6000 Ada / L40 raw dump).</li>
+<li>Chain 1 bit 396 (<code>GPC7_RECONFIG</code>) has not been observed set in raw rows yet (need a <code>0x821218=1</code> die, Issue #7).</li>
+<li>Chain 1 <code>74..79</code> vs <code>275..280</code> (<code>FBIO</code> vs <code>FBP</code>) are value-tied on all observed dies (Issue #8).</li>
+<li>Strictly read-only research: no fuse-burning, bypass/glitch procedures, VBIOS binaries, vendor headers, or KFUSE key material.</li></ul></div></section>
+<h2>Explore</h2><div class=linkgrid>
+<a class=linkcard href=cards.html><b>Cards & defect atlas</b><span>Per-die GPC/TPC grids and defect inventories.</span></a>
+<a class=linkcard href=map.html><b>Fuse map browser</b><span>Empirical registers, decoded PLMs, fixed-row parity, Row 0.</span></a>
+<a class=linkcard href=chain1.html><b>Chain-1 floorsweep</b><span>14/14 field layout and 427-bit ruler.</span></a>
+<a class=linkcard href=chain2.html><b>Chain-2 attribution</b><span>Differential bit coverage and ambiguity.</span></a>
+<a class=linkcard href=open.html><b>Open problems</b><span>Remaining data and mapping questions.</span></a>
+<a class=linkcard href=contribute.html><b>Contribute a dump</b><span>Read-only collection kit and privacy rules.</span></a></div></main>
+<footer class=wrap><p>Strict clean-room, read-only hardware documentation. No fuse programming, bypass procedures,
+VBIOS images, vendor headers, or key material. Data: KFUSE-masked AD102 dies. MIT. Prior shadow map by
+<a href="https://github.com/nvmmonkey/ad102-fuse-map">Kit/nvmmonkey</a> (MIT).</p>
+<p><a href="https://github.com/binulahi/ad102-fuse-map/blob/main/LICENSE">License</a> · <a href="https://github.com/binulahi/ad102-fuse-map/blob/main/NOTICE">Notice</a> ·
+<a href="https://github.com/binulahi/ad102-fuse-map">Source</a> · <a href="https://github.com/binulahi/ad102-fuse-map/releases">Releases</a></p></footer>
+<script src="assets/app.js"></script></body></html>

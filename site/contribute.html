@@ -1,0 +1,26 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Contribute · AD102 fuse map</title><link rel=stylesheet href="assets/style.css"></head><body>
+<header class=top><div class=wrap><a class=brand href=index.html><b>AD102</b> fuse map</a><nav><a class="" href="index.html">Overview</a><a class="" href="cards.html">Cards</a><a class="" href="map.html">Fuse map</a><a class="" href="chain1.html">Chain 1</a><a class="" href="chain2.html">Chain 2</a><a class="" href="open.html">Open problems</a><a class="active" href="contribute.html">Contribute</a></nav>
+<a class=gh href="https://github.com/binulahi/ad102-fuse-map">GitHub ↗</a></div></header><main class=wrap><h1>Contribute a raw dump</h1><p class=lead>The highest-value contribution is a read-only 1024-row dump from another AD102 die
+(especially RTX 4090 / 4090 D / RTX 6000 Ada / L40 / L40S, or a GPC11-cut RTX 4070 Ti SUPER).
+No fuse writes, no firmware changes, no driver patching.</p><section class=cols>
+<div class=cardbox><h2>Collect</h2><ol><li>Linux host; root only for BAR0. Python 3 stdlib.</li><li><a class=btn href="downloads/ad102_rowdump_kit.tar.gz">Download read-only dump kit (8 KiB)</a>
+<pre>tar xzf ad102_rowdump_kit.tar.gz
+sudo ./ad102_rowdump_kit/run.sh</pre></li><li>Auto-detects AD102, captures the BAR0 window first, reads rows <code>0x000..0x33F</code> (KFUSE <code>0x340..0x3FF</code> never read), verifies, and writes <code>ad102_&lt;pdi&gt;_bundle.tar.gz</code>.</li>
+<li>Open a PR adding <code>data/cards/&lt;PDI&gt;/</code>.</li></ol></div>
+<div class=cardbox><h2>Rules</h2><ul class=cross><li><b>KFUSE rows 0x340–0x3FF must be zeroed</b> and controller residue (<code>0x820004/0x820008</code>) sanitized.</li>
+<li>No VBIOS/ROM images, vendor headers, keys, or personal data.</li><li>Record consent/attribution in <code>card.json</code>.</li>
+<li>CI re-verifies every dataset and rejects stale generated files.</li></ul>
+<a class=btn href="https://github.com/binulahi/ad102-fuse-map/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>
+<a class=btn href="https://github.com/binulahi/ad102-fuse-map/blob/main/dump/REQUEST.md">Dump request</a></div></section>
+<h2>Validation every dump gets</h2><ul class=check>
+<li>1024/1024 rows present; KFUSE <code>0x340–0x3FF</code> all zero; controller residue zeroed.</li>
+<li>64-bit PDI reconstructed from raw rows (<code>172..174</code>) and matched against BAR0 (<code>0x820344/48</code>) and <code>card.json</code>.</li>
+<li>53/53 even/odd fixed-row parity pairs agree across rows <code>0..105</code>; on-die IFF rows <code>0x2E3..0x33F</code> cross-checked.</li>
+<li>14/14 Chain-1 fields match live BAR0 shadows and 12/12 GPCs close via <code>STATUS_OPT_TPC == RAW | RECONFIG</code>.</li></ul></main>
+<footer class=wrap><p>Strict clean-room, read-only hardware documentation. No fuse programming, bypass procedures,
+VBIOS images, vendor headers, or key material. Data: KFUSE-masked AD102 dies. MIT. Prior shadow map by
+<a href="https://github.com/nvmmonkey/ad102-fuse-map">Kit/nvmmonkey</a> (MIT).</p>
+<p><a href="https://github.com/binulahi/ad102-fuse-map/blob/main/LICENSE">License</a> · <a href="https://github.com/binulahi/ad102-fuse-map/blob/main/NOTICE">Notice</a> ·
+<a href="https://github.com/binulahi/ad102-fuse-map">Source</a> · <a href="https://github.com/binulahi/ad102-fuse-map/releases">Releases</a></p></footer>
+<script src="assets/app.js"></script></body></html>

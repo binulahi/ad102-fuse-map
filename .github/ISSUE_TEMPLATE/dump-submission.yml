@@ -1,0 +1,27 @@
+name: Card dump submission
+description: Offer a read-only AD102 dump for the map
+title: "[dump] <card model> / PDI"
+labels: ["data-needed"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please run `dump/ad102_rowdump_kit.tar.gz` (read-only) and open a PR adding
+        `data/cards/<PDI>/`. **Never attach unmasked KFUSE rows.**
+  - type: input
+    id: model
+    attributes: {label: Card model / vendor}
+  - type: input
+    id: pdi
+    attributes: {label: PDI (from summary.txt)}
+  - type: input
+    id: vbios
+    attributes: {label: VBIOS version}
+  - type: dropdown
+    id: consent
+    attributes:
+      label: Public-release consent for masked data?
+      options: ["Yes", "No - private analysis only"]
+  - type: textarea
+    id: notes
+    attributes: {label: Anything unusual (flashed/modded/crashed, board partner, photos)}
