@@ -68,7 +68,8 @@ static int __init fd_init(void)
 		pci_dev_put(d);
 		return -ENOMEM;
 	}
-	pr_info(PFX "BEGIN dev=%04x rows=1024\n", d->device);
+	pr_info(PFX "BEGIN rows=1024\n");
+	pr_info(PFX "# pci_device=0x%04x\n", d->device);
 	/* KFUSE rows 0x340..0x3FF are per-device HDCP key material: never read them. */
 	for (i = 0; i < 0x340; i++) {
 		if (rdrow(b, i, &v)) {
@@ -82,6 +83,7 @@ static int __init fd_init(void)
 	for (i = 0x340; i < 1024; i++) {
 		pr_info(PFX "R %d 00000000\n", i);
 	}
+	pr_info(PFX "# KFUSE rows 0x340..0x3FF are synthetic zeros (not read, not captured)\n");
 	pr_info(PFX "END nonzero=%d\n", n);
 	writel(CMD_IDLE, b + R_FUSECTRL);
 	pci_iounmap(d, b);

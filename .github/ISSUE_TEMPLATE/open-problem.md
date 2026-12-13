@@ -1,6 +1,6 @@
 ---
 name: Open problem
-about: Track a map/behavioural/hardware open question
+about: Track an AD102 fuse-map or hardware-metadata open question
 title: "[open] "
 labels: ["open-problem"]
 ---

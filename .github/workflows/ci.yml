@@ -29,6 +29,6 @@ jobs:
       - name: Generated files must be up to date
         run: |
           if ! git diff --exit-code; then
-            echo "::error::generated files are stale - run tools/analyze_cards.py and commit"
+            echo "::error::generated files are stale - run tools/analyze_cards.py, tools/export_maps.py, and tools/build_site.py and commit"
             exit 1
           fi
