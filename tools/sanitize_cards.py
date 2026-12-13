@@ -57,7 +57,6 @@ def main():
         txt = d / f"ad102_{pdi}_window_6144.txt"
         with open(txt, "w") as f:
             f.write("# AD102 BAR0 NV_FUSE window, offsets 0x820000..0x825FFC, 6144 dwords LE\n")
-            f.write("# controller residue 0x820004/0x820008/0x82000C zeroed\n")
             for i, v in enumerate(words):
                 f.write(f"0x{0x820000 + i * 4:06X} 0x{v:08X}\n")
         changed += 1
